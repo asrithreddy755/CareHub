@@ -17,6 +17,12 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { mockFaqs, mockTestimonials } from '@/lib/data';
 import { ShieldCheck, CalendarHeart, Activity, UploadCloud } from 'lucide-react';
@@ -74,12 +80,19 @@ export default function Home() {
             <Link href="/login">Login</Link>
           </Button>
           <div className="hidden sm:flex gap-2">
-            <Button asChild>
-              <Link href="/register/user">Register as User</Link>
-            </Button>
-            <Button variant="outline" asChild>
-              <Link href="/register/doctor">Register as Doctor</Link>
-            </Button>
+            <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                    <Button>Register</Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                    <DropdownMenuItem asChild>
+                        <Link href="/register/user">Register as User</Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                        <Link href="/register/doctor">Register as Doctor</Link>
+                    </DropdownMenuItem>
+                </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
       </header>
@@ -184,7 +197,7 @@ export default function Home() {
         </section>
 
 
-        <section id="faq" className="w-full py-12 md:py-24 lg:py-32 bg-muted">
+        <section id="faq" className="w-full py-12 md:py-24 lg:py-20 bg-muted">
             <div className="container px-4 md:px-6">
                 <div className="flex flex-col items-center justify-center space-y-4 text-center">
                     <div className="space-y-2">
@@ -243,3 +256,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
