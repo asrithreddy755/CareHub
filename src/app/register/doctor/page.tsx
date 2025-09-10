@@ -3,6 +3,20 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+
+const specializations = [
+    'General Physician (Internal Medicine)',
+    'Pediatrician',
+    'Gynecologist/Obstetrician (OB-GYN)',
+    'Cardiologist',
+    'Orthopedic Surgeon',
+    'Dermatologist',
+    'Ophthalmologist',
+    'ENT Specialist',
+    'Neurologist',
+    'Psychiatrist'
+];
 
 export default function DoctorRegisterPage() {
   return (
@@ -22,7 +36,16 @@ export default function DoctorRegisterPage() {
         </div>
         <div className="space-y-2">
           <Label htmlFor="specialization">Specialization</Label>
-          <Input id="specialization" placeholder="Cardiology" required />
+          <Select>
+              <SelectTrigger id="specialization">
+                <SelectValue placeholder="Select a specialization" />
+              </SelectTrigger>
+              <SelectContent>
+                {specializations.map(spec => (
+                    <SelectItem key={spec} value={spec.toLowerCase().replace(/\s/g, '-')}>{spec}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
         </div>
         <div className="space-y-2">
           <Label htmlFor="license">License/ID</Label>
