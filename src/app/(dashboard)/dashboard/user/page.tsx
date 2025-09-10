@@ -24,7 +24,6 @@ const recordTypes = [
   { type: 'Vaccinations', icon: Syringe, link: '/dashboard/user/records' },
   { type: 'Visits', icon: Stethoscope, link: '/dashboard/user/records' },
   { type: 'Vitals', icon: HeartPulse, link: '/dashboard/user/records' },
-  { type: 'AI Chat Bot', icon: Bot, link: '/dashboard/user/chatbot' },
 ];
 
 export default function UserDashboardPage() {
@@ -47,8 +46,7 @@ export default function UserDashboardPage() {
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {recordTypes.map(({ type, icon: Icon, link }) => {
-          const isChatBot = type === 'AI Chat Bot';
-          const count = isChatBot ? null : user.healthRecords.filter(
+          const count = user.healthRecords.filter(
             (r) => r.type.toLowerCase() === type.toLowerCase().slice(0, -1) || r.type.toLowerCase() === type.toLowerCase()
           ).length;
 
@@ -59,25 +57,31 @@ export default function UserDashboardPage() {
                 <Icon className="h-6 w-6 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                {isChatBot ? (
-                    <p className="text-xs text-muted-foreground">
-                        Chat with an AI to understand your health.
-                    </p>
-                ) : (
-                    <>
-                        <div className="text-4xl font-bold">{count}</div>
-                        <p className="text-xs text-muted-foreground">
-                        Total records
-                        </p>
-                    </>
-                )}
+                <div className="text-4xl font-bold">{count}</div>
+                <p className="text-xs text-muted-foreground">
+                  Total records
+                </p>
                 <Button variant="link" className="px-0 pt-4" asChild>
-                    <Link href={link}>{isChatBot ? 'Start Chat' : 'View all'}</Link>
+                  <Link href={link}>View all</Link>
                 </Button>
               </CardContent>
             </Card>
           );
         })}
+         <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-base font-medium">AI Chat Bot</CardTitle>
+                <Bot className="h-6 w-6 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+                <p className="text-xs text-muted-foreground pt-8 pb-4">
+                    Chat with an AI to understand your health.
+                </p>
+                <Button variant="link" className="px-0 pt-4" asChild>
+                    <Link href="/dashboard/user/chatbot">Start Chat</Link>
+                </Button>
+            </CardContent>
+        </Card>
       </div>
     </div>
   );
