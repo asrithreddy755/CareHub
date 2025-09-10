@@ -32,6 +32,7 @@ const menuItems = [
   { href: '/dashboard/user/records', label: 'View Records', icon: FileText },
   { href: '/dashboard/user/reminders', label: 'Reminders', icon: Bell },
   { href: '/dashboard/user/chatbot', label: 'AI Chat Bot', icon: Bot },
+  { href: '/dashboard/user/access', label: 'Manage Access', icon: Share2 },
   { href: '/dashboard/user/export', label: 'Export/Download', icon: Download },
 ];
 

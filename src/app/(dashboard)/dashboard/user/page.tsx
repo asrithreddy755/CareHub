@@ -15,6 +15,7 @@ import {
   HeartPulse,
   Plus,
   Bot,
+  Share2,
 } from 'lucide-react';
 import { mockUsers } from '@/lib/data';
 
@@ -79,6 +80,20 @@ export default function UserDashboardPage() {
                 </p>
                 <Button variant="link" className="px-0 pt-4" asChild>
                     <Link href="/dashboard/user/chatbot">Start Chat</Link>
+                </Button>
+            </CardContent>
+        </Card>
+        <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-base font-medium">Manage Doctor Access</CardTitle>
+                <Share2 className="h-6 w-6 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+                <p className="text-xs text-muted-foreground pt-8 pb-4">
+                    Control which doctors can view your records.
+                </p>
+                <Button variant="link" className="px-0 pt-4" asChild>
+                    <Link href="/dashboard/user/access">Manage Access</Link>
                 </Button>
             </CardContent>
         </Card>
