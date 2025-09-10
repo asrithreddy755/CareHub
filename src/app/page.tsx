@@ -54,7 +54,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-background">
       <header className="px-4 lg:px-6 h-16 flex items-center bg-background/80 backdrop-blur-sm border-b sticky top-0 z-50">
         <Logo />
-        <nav className="ml-auto hidden lg:flex gap-4 sm:gap-6 items-center">
+        <nav className="ml-6 hidden lg:flex gap-4 sm:gap-6 items-center">
             <Link href="#testimonials" className="text-sm font-medium hover:underline underline-offset-4">
                 Reviews
             </Link>
