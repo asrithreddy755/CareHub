@@ -37,7 +37,7 @@ const features = [
     },
      {
       icon: <Activity className="w-12 h-12 text-primary" />,
-      title: 'AI-Powered Insights',
+      title: 'AI-chart bot',
       description: 'Leverage AI to get summaries of your health records, helping you and your doctor.',
     },
   ];
@@ -162,7 +162,7 @@ export default function Home() {
                         <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">FAQ</div>
                         <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Frequently Asked Questions</h2>
                         <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                            Have questions? We&apos;ve got answers.
+                            Have questions? We've got answers.
                         </p>
                     </div>
                 </div>
