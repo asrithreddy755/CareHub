@@ -2,7 +2,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, use } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Button } from '@/components/ui/button';
@@ -35,7 +35,8 @@ function StarRating({ rating, onRate, readOnly = false }: { rating: number, onRa
 }
 
 
-export default function DoctorProfilePage({ params }: { params: { id: string } }) {
+export default function DoctorProfilePage({ params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = use(paramsPromise);
   const doctor = mockDoctors.find((d) => d.id === params.id);
   const [userRating, setUserRating] = useState(0);
   const [submitted, setSubmitted] = useState(false);

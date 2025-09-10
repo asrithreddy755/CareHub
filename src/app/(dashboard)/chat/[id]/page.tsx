@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, use } from 'react';
 import {
   Card,
   CardContent,
@@ -21,7 +21,8 @@ import Link from 'next/link';
 const currentUserId = 'user1'; // This is the logged-in user (John Doe)
 const currentUserRole = 'user'; // Can be 'user' or 'doctor'
 
-export default function ChatPage({ params }: { params: { id: string } }) {
+export default function ChatPage({ params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = use(paramsPromise);
   const router = useRouter();
 
   const otherParty = 

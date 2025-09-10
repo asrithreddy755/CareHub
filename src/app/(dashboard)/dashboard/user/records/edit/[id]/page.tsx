@@ -1,3 +1,6 @@
+
+'use client';
+import { use } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Button } from '@/components/ui/button';
@@ -21,7 +24,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { ChevronLeft } from 'lucide-react';
 import { mockUsers } from '@/lib/data';
 
-export default function EditRecordPage({ params }: { params: { id: string } }) {
+export default function EditRecordPage({ params: paramsPromise }: { params: Promise<{ id: string }> }) {
+    const params = use(paramsPromise);
     const user = mockUsers[0];
     const record = user.healthRecords.find(r => r.id === params.id);
 

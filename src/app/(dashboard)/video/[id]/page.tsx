@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, use } from 'react';
 import {
   Card,
   CardContent,
@@ -21,7 +21,8 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 // In a real app, you'd get this from your auth context
 const currentUserRole = 'user'; // Can be 'user' or 'doctor'
 
-export default function VideoCallPage({ params }: { params: { id: string } }) {
+export default function VideoCallPage({ params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = use(paramsPromise);
   const router = useRouter();
   const { toast } = useToast();
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);

@@ -1,5 +1,7 @@
 
 
+'use client';
+import { use } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Button } from '@/components/ui/button';
@@ -34,7 +36,8 @@ const getBadgeVariant = (type: HealthRecordType) => {
   }
 };
 
-export default function PatientDetailPage({ params }: { params: { id: string } }) {
+export default function PatientDetailPage({ params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = use(paramsPromise);
   const patient = mockUsers.find((p) => p.id === params.id);
 
   if (!patient) {
