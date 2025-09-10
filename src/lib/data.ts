@@ -31,11 +31,47 @@ export const mockUsers: User[] = [
       { id: 'rec8', type: 'Vaccination', description: 'Flu Shot', date: '2022-10-15' },
     ],
   },
+  {
+    id: 'user3',
+    name: 'Michael Johnson',
+    email: 'michael.johnson@example.com',
+    age: 52,
+    gender: 'Male',
+    emergencyContact: 'Sarah Johnson - 555-0103',
+    healthRecords: [
+        { id: 'rec9', type: 'Visit', description: 'Consultation for knee pain', date: '2023-05-20', doctorName: 'Dr. Alex Chen' },
+        { id: 'rec10', type: 'Prescription', description: 'Naproxen 500mg', date: '2023-05-20', doctorName: 'Dr. Alex Chen' },
+    ],
+  },
+  {
+    id: 'user4',
+    name: 'Emily Davis',
+    email: 'emily.davis@example.com',
+    age: 28,
+    gender: 'Female',
+    emergencyContact: 'Robert Davis - 555-0104',
+    healthRecords: [
+        { id: 'rec11', type: 'Vaccination', description: 'Tetanus Shot', date: '2021-08-14' },
+    ],
+  },
+  {
+    id: 'user5',
+    name: 'Chris Martinez',
+    email: 'chris.martinez@example.com',
+    age: 67,
+    gender: 'Male',
+    emergencyContact: 'Maria Martinez - 555-0105',
+    healthRecords: [
+        { id: 'rec12', type: 'Vital', description: 'Cholesterol check: Total 190 mg/dL', date: '2023-04-01', doctorName: 'Dr. Evelyn Reed' },
+        { id: 'rec13', type: 'Prescription', description: 'Atorvastatin 20mg', date: '2023-04-01', doctorName: 'Dr. Evelyn Reed' },
+    ],
+  },
 ];
 
 export const mockDoctors: Doctor[] = [
   { id: 'doc1', name: 'Dr. Evelyn Reed', email: 'evelyn.reed@clinic.com', specialization: 'Cardiology', licenseId: 'DOC12345' },
   { id: 'doc2', name: 'Dr. Ben Carter', email: 'ben.carter@clinic.com', specialization: 'General Practice', licenseId: 'DOC67890' },
+  { id: 'doc3', name: 'Dr. Alex Chen', email: 'alex.chen@clinic.com', specialization: 'Orthopedics', licenseId: 'DOC54321' },
 ];
 
 export const mockReminders: Reminder[] = [
