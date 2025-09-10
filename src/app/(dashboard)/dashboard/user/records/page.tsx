@@ -29,6 +29,8 @@ const getBadgeVariant = (type: HealthRecordType) => {
   }
 };
 
+const editableRecordTypes: HealthRecordType[] = ['Allergy', 'Prescription', 'Vaccination'];
+
 export default function ViewRecordsPage() {
   const user = mockUsers[0];
 
@@ -77,18 +79,20 @@ export default function ViewRecordsPage() {
                   <TableCell>{new Date(record.date).toLocaleDateString()}</TableCell>
                   <TableCell>{record.doctorName || 'N/A'}</TableCell>
                   <TableCell className="text-right">
-                    <div className="flex gap-2 justify-end">
-                      <Button variant="ghost" size="icon" asChild>
-                        <Link href={`/dashboard/user/records/edit/${record.id}`}>
-                           <Pencil className="h-4 w-4" />
-                           <span className="sr-only">Edit</span>
-                        </Link>
-                      </Button>
-                      <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
-                        <Trash2 className="h-4 w-4" />
-                        <span className="sr-only">Delete</span>
-                      </Button>
-                    </div>
+                    {editableRecordTypes.includes(record.type) ? (
+                      <div className="flex gap-2 justify-end">
+                        <Button variant="ghost" size="icon" asChild>
+                          <Link href={`/dashboard/user/records/edit/${record.id}`}>
+                            <Pencil className="h-4 w-4" />
+                            <span className="sr-only">Edit</span>
+                          </Link>
+                        </Button>
+                        <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
+                          <Trash2 className="h-4 w-4" />
+                          <span className="sr-only">Delete</span>
+                        </Button>
+                      </div>
+                    ) : null}
                   </TableCell>
                 </TableRow>
               ))}
