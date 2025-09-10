@@ -26,7 +26,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { mockFaqs, mockTestimonials } from '@/lib/data';
-import { ShieldCheck, CalendarHeart, Activity, UploadCloud } from 'lucide-react';
+import { ShieldCheck, CalendarHeart, Activity, UploadCloud, Bot } from 'lucide-react';
 import Autoplay from "embla-carousel-autoplay"
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from '@/components/theme-toggle';
@@ -49,9 +49,9 @@ const features = [
       description: 'Export your health records in PDF or CSV format to share with your healthcare providers.',
     },
      {
-      icon: <Activity className="w-12 h-12 text-primary" />,
-      title: 'AI-chart bot',
-      description: 'You can chart with AI. To understand better about your problem',
+      icon: <Bot className="w-12 h-12 text-primary" />,
+      title: 'AI-Chat Bot',
+      description: 'You can chat with an AI to understand more about your health concerns.',
     },
   ];
 
@@ -257,5 +257,3 @@ export default function Home() {
     </div>
   );
 }
-
-    

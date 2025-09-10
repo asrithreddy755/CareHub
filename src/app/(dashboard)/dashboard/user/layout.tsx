@@ -40,7 +40,7 @@ import {
 } from '@/components/ui/alert-dialog';
 
 const menuItems = [
-  { href: '/dashboard/user', label: 'Dashboard', icon: PlusCircle },
+  { href: '/dashboard/user', label: 'Dashboard', icon: PlusCircle, exact: true },
   { href: '/dashboard/user/records', label: 'View Records', icon: FileText },
   { href: '/dashboard/chat/doc1', label: 'Messages', icon: MessageSquare },
   { href: '/dashboard/user/reminders', label: 'Reminders', icon: Bell },
@@ -71,7 +71,7 @@ export default function UserDashboardLayout({
               <SidebarMenuItem key={item.label}>
                   <SidebarMenuButton
                     asChild
-                    isActive={pathname.startsWith(item.href)}
+                    isActive={item.exact ? pathname === item.href : pathname.startsWith(item.href)}
                     tooltip={item.label}
                   >
                     <Link href={item.href}>
