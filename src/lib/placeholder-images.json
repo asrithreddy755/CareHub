@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "landing-hero",
+      "description": "A calming image of a doctor and patient interacting in a modern, clean hospital environment.",
+      "imageUrl": "https://picsum.photos/seed/carehub-hero/1200/800",
+      "imageHint": "doctor patient"
+    }
+  ]
 }

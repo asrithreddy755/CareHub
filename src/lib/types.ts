@@ -1,0 +1,34 @@
+export type HealthRecordType = 'Allergy' | 'Prescription' | 'Vaccination' | 'Visit' | 'Vital';
+
+export type HealthRecord = {
+  id: string;
+  type: HealthRecordType;
+  description: string;
+  date: string;
+  doctorName?: string;
+};
+
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+  age: number;
+  gender: 'Male' | 'Female' | 'Other' | 'Prefer not to say';
+  emergencyContact: string;
+  healthRecords: HealthRecord[];
+};
+
+export type Doctor = {
+  id: string;
+  name: string;
+  email: string;
+  specialization: string;
+  licenseId: string;
+};
+
+export type Reminder = {
+  id: string;
+  description: string;
+  date: string;
+  time: string;
+};
