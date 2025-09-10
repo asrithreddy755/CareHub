@@ -38,7 +38,7 @@ const features = [
      {
       icon: <Activity className="w-12 h-12 text-primary" />,
       title: 'AI-chart bot',
-      description: 'Get instant summaries of your complex health records. Understand your medical history and identify trends with ease.',
+      description: 'You can chart with AI. To understand better about your problem',
     },
   ];
 
