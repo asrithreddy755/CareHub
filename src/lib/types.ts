@@ -24,6 +24,8 @@ export type Doctor = {
   email: string;
   specialization: string;
   licenseId: string;
+  rating: number;
+  reviews: number;
 };
 
 export type Reminder = {

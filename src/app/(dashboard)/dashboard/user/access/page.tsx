@@ -21,6 +21,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 
 const specializations = [
     'all',
@@ -94,7 +96,9 @@ export default function ManageAccessPage() {
                   <AvatarFallback>{doctor.name.split(' ').map(c => c[0]).join('')}</AvatarFallback>
                 </Avatar>
                 <div>
-                  <p className="font-semibold">{doctor.name}</p>
+                  <Link href={`/dashboard/user/doctor/${doctor.id}`} className="hover:underline">
+                    <p className="font-semibold">{doctor.name}</p>
+                  </Link>
                   <p className="text-sm text-muted-foreground">{doctor.specialization}</p>
                 </div>
               </div>

@@ -17,10 +17,11 @@ import Logo from '@/components/logo';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { Users, LogOut } from 'lucide-react';
+import { Users, LogOut, UserCircle } from 'lucide-react';
 
 const menuItems = [
   { href: '/dashboard/doctor', label: 'Assigned Patients', icon: Users },
+  { href: '/dashboard/doctor/profile', label: 'View Profile', icon: UserCircle },
 ];
 
 export default function DoctorDashboardLayout({

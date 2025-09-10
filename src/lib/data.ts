@@ -71,10 +71,10 @@ export const mockUsers: User[] = [
 ];
 
 export const mockDoctors: Doctor[] = [
-  { id: 'doc1', name: 'Dr. Evelyn Reed', email: 'evelyn.reed@clinic.com', specialization: 'Cardiology', licenseId: 'DOC12345' },
-  { id: 'doc2', name: 'Dr. Ben Carter', email: 'ben.carter@clinic.com', specialization: 'General Practice', licenseId: 'DOC67890' },
-  { id: 'doc3', name: 'Dr. Alex Chen', email: 'alex.chen@clinic.com', specialization: 'Orthopedics', licenseId: 'DOC54321' },
-  { id: 'doc4', name: 'Dr. Maria Garcia', email: 'maria.garcia@clinic.com', specialization: 'Pediatrics', licenseId: 'DOC98765' },
+  { id: 'doc1', name: 'Dr. Evelyn Reed', email: 'evelyn.reed@clinic.com', specialization: 'Cardiology', licenseId: 'DOC12345', rating: 4.8, reviews: 132 },
+  { id: 'doc2', name: 'Dr. Ben Carter', email: 'ben.carter@clinic.com', specialization: 'General Practice', licenseId: 'DOC67890', rating: 4.5, reviews: 89 },
+  { id: 'doc3', name: 'Dr. Alex Chen', email: 'alex.chen@clinic.com', specialization: 'Orthopedics', licenseId: 'DOC54321', rating: 4.9, reviews: 215 },
+  { id: 'doc4', name: 'Dr. Maria Garcia', email: 'maria.garcia@clinic.com', specialization: 'Pediatrics', licenseId: 'DOC98765', rating: 4.7, reviews: 76 },
 ];
 
 export const mockReminders: Reminder[] = [
