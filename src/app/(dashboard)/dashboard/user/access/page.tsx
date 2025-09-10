@@ -22,6 +22,20 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 
+const specializations = [
+    'all',
+    'Cardiology',
+    'General Practice',
+    'Orthopedics',
+    'Dermatology',
+    'Pediatrics',
+    'Neurology',
+    'Gynecology',
+    'Ophthalmology',
+    'ENT',
+    'Psychiatry',
+];
+
 export default function ManageAccessPage() {
     const [doctorAccess, setDoctorAccess] = useState<Record<string, boolean>>({
         'doc1': true, // Give Dr. Evelyn Reed access by default
@@ -31,8 +45,6 @@ export default function ManageAccessPage() {
     const handleAccessChange = (doctorId: string, checked: boolean) => {
         setDoctorAccess(prev => ({ ...prev, [doctorId]: checked }));
     };
-
-    const specializations = ['all', ...Array.from(new Set(mockDoctors.map(d => d.specialization)))];
 
     const filteredDoctors = mockDoctors.filter(doctor => 
         specializationFilter === 'all' || doctor.specialization === specializationFilter

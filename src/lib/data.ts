@@ -8,6 +8,7 @@ export const mockHealthRecords: HealthRecord[] = [
   { id: 'rec4', type: 'Vital', description: 'Blood Pressure: 120/80 mmHg', date: '2023-03-10' },
   { id: 'rec5', type: 'Visit', description: 'Annual Check-up', date: '2023-03-10', doctorName: 'Dr. Evelyn Reed' },
   { id: 'rec6', type: 'Allergy', description: 'Peanuts', date: '2005-08-22' },
+  { id: 'rec13', type: 'Prescription', description: 'Atorvastatin 20mg', date: '2023-04-01', doctorName: 'Dr. Evelyn Reed' },
   { id: 'rec14', type: 'Other', description: 'Minor surgery on left hand', date: '2019-11-05' },
 ];
 
@@ -65,7 +66,6 @@ export const mockUsers: User[] = [
     emergencyContact: 'Maria Martinez - 555-0105',
     healthRecords: [
         { id: 'rec12', type: 'Vital', description: 'Cholesterol check: Total 190 mg/dL', date: '2023-04-01' },
-        { id: 'rec13', type: 'Prescription', description: 'Atorvastatin 20mg', date: '2023-04-01', doctorName: 'Dr. Evelyn Reed' },
     ],
   },
 ];
@@ -74,6 +74,7 @@ export const mockDoctors: Doctor[] = [
   { id: 'doc1', name: 'Dr. Evelyn Reed', email: 'evelyn.reed@clinic.com', specialization: 'Cardiology', licenseId: 'DOC12345' },
   { id: 'doc2', name: 'Dr. Ben Carter', email: 'ben.carter@clinic.com', specialization: 'General Practice', licenseId: 'DOC67890' },
   { id: 'doc3', name: 'Dr. Alex Chen', email: 'alex.chen@clinic.com', specialization: 'Orthopedics', licenseId: 'DOC54321' },
+  { id: 'doc4', name: 'Dr. Maria Garcia', email: 'maria.garcia@clinic.com', specialization: 'Pediatrics', licenseId: 'DOC98765' },
 ];
 
 export const mockReminders: Reminder[] = [
