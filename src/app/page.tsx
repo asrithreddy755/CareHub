@@ -18,6 +18,8 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { mockFaqs, mockTestimonials } from '@/lib/data';
 import { ShieldCheck, CalendarHeart, Activity, UploadCloud } from 'lucide-react';
+import Autoplay from "embla-carousel-autoplay"
+
 
 const features = [
     {
@@ -125,6 +127,11 @@ export default function Home() {
                 align: 'start',
                 loop: true,
               }}
+              plugins={[
+                Autoplay({
+                  delay: 2000,
+                }),
+              ]}
               className="w-full max-w-4xl mx-auto mt-12"
             >
               <CarouselContent>
