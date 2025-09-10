@@ -13,8 +13,8 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { ChevronLeft, Star, ThumbsUp, Medal, Verified } from 'lucide-react';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { ChevronLeft, Star, ThumbsUp, Verified, MessageSquare, Video } from 'lucide-react';
 import { mockDoctors } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 
@@ -39,6 +39,8 @@ export default function DoctorProfilePage({ params }: { params: { id: string } }
   const doctor = mockDoctors.find((d) => d.id === params.id);
   const [userRating, setUserRating] = useState(0);
   const [submitted, setSubmitted] = useState(false);
+  // This would come from your auth/state management in a real app
+  const hasAccess = params.id === 'doc1'; 
   const { toast } = useToast();
 
 
@@ -97,6 +99,28 @@ export default function DoctorProfilePage({ params }: { params: { id: string } }
                 </div>
             </CardContent>
           </Card>
+           {hasAccess && (
+            <Card>
+              <CardHeader>
+                <CardTitle>Communicate</CardTitle>
+                <CardDescription>Connect with Dr. {doctor.name.split(' ').pop()}</CardDescription>
+              </CardHeader>
+              <CardContent className="flex flex-col gap-2">
+                <Button asChild>
+                  <Link href={`/dashboard/chat/${doctor.id}`}>
+                    <MessageSquare className="mr-2 h-4 w-4" />
+                    Start Chat
+                  </Link>
+                </Button>
+                <Button asChild variant="outline">
+                   <Link href={`/dashboard/video/${doctor.id}`}>
+                    <Video className="mr-2 h-4 w-4" />
+                    Start Video Call
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
+          )}
         </div>
 
         <div className="lg:col-span-2 space-y-6">

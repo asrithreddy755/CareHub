@@ -18,7 +18,7 @@ import Logo from '@/components/logo';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { Users, LogOut, UserCircle } from 'lucide-react';
+import { Users, LogOut, UserCircle, MessageSquare } from 'lucide-react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -34,6 +34,7 @@ import { Button } from '@/components/ui/button';
 
 const menuItems = [
   { href: '/dashboard/doctor', label: 'Assigned Patients', icon: Users },
+  { href: '/dashboard/chat/user1', label: 'Messages', icon: MessageSquare },
   { href: '/dashboard/doctor/profile', label: 'View Profile', icon: UserCircle },
 ];
 

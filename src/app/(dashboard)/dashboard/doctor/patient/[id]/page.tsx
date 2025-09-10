@@ -1,5 +1,6 @@
 
 
+
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Button } from '@/components/ui/button';
@@ -19,8 +20,8 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { ChevronLeft, FileText, HeartPulse, Phone, Mail } from 'lucide-react';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { ChevronLeft, Mail, Phone, MessageSquare, Video } from 'lucide-react';
 import { mockUsers } from '@/lib/data';
 import type { HealthRecordType } from '@/lib/types';
 import SummarizeButton from './summarize-button';
@@ -79,6 +80,28 @@ export default function PatientDetailPage({ params }: { params: { id: string } }
                     <span>Emergency: {patient.emergencyContact}</span>
                 </div>
             </CardContent>
+          </Card>
+           <Card>
+             <CardHeader>
+                <CardTitle>Communication</CardTitle>
+                <CardDescription>
+                    Connect with your patient.
+                </CardDescription>
+             </CardHeader>
+             <CardContent className="flex flex-col gap-2">
+                <Button asChild>
+                    <Link href={`/dashboard/chat/${patient.id}`}>
+                        <MessageSquare className="mr-2 h-4 w-4" />
+                        Start Chat
+                    </Link>
+                </Button>
+                <Button asChild variant="outline">
+                    <Link href={`/dashboard/video/${patient.id}`}>
+                        <Video className="mr-2 h-4 w-4" />
+                        Start Video Call
+                    </Link>
+                </Button>
+             </CardContent>
           </Card>
           <Card>
              <CardHeader>

@@ -1,3 +1,4 @@
+
 export type HealthRecordType = 'Allergy' | 'Prescription' | 'Vaccination' | 'Visit' | 'Vital' | 'Other';
 
 export type HealthRecord = {
@@ -46,4 +47,12 @@ export type FAQ = {
     id: string;
     question: string;
     answer: string;
+};
+
+export type ChatMessage = {
+  id: string;
+  senderId: string;
+  receiverId: string;
+  text: string;
+  timestamp: string;
 };

@@ -14,7 +14,7 @@ import {
   SidebarInset,
 } from '@/components/ui/sidebar';
 import Logo from '@/components/logo';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -25,6 +25,7 @@ import {
   Download,
   LogOut,
   Bot,
+  MessageSquare,
 } from 'lucide-react';
 import {
   AlertDialog,
@@ -41,6 +42,7 @@ import {
 const menuItems = [
   { href: '/dashboard/user', label: 'Dashboard', icon: PlusCircle },
   { href: '/dashboard/user/records', label: 'View Records', icon: FileText },
+  { href: '/dashboard/chat/doc1', label: 'Messages', icon: MessageSquare },
   { href: '/dashboard/user/reminders', label: 'Reminders', icon: Bell },
   { href: '/dashboard/user/chatbot', label: 'AI Chat Bot', icon: Bot },
   { href: '/dashboard/user/access', label: 'Manage Access', icon: Share2 },
@@ -69,7 +71,7 @@ export default function UserDashboardLayout({
               <SidebarMenuItem key={item.label}>
                   <SidebarMenuButton
                     asChild
-                    isActive={pathname === item.href}
+                    isActive={pathname.startsWith(item.href)}
                     tooltip={item.label}
                   >
                     <Link href={item.href}>

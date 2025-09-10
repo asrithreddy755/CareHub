@@ -1,5 +1,5 @@
 
-import type { User, Doctor, Reminder, HealthRecord, Testimonial, FAQ } from './types';
+import type { User, Doctor, Reminder, HealthRecord, Testimonial, FAQ, ChatMessage } from './types';
 
 export const mockHealthRecords: HealthRecord[] = [
   { id: 'rec1', type: 'Allergy', description: 'Pollen', date: '2010-05-15' },
@@ -142,4 +142,12 @@ export const mockTestimonials: Testimonial[] = [
       question: 'What does it cost to use CareHub?',
       answer: 'CareHub offers a comprehensive free tier for individual users to manage their health. We also have premium plans for advanced features and family accounts.',
     },
+  ];
+
+  export const mockChatMessages: ChatMessage[] = [
+    { id: 'msg1', senderId: 'user1', receiverId: 'doc1', text: 'Hi Dr. Reed, I had a question about my new prescription.', timestamp: '2023-06-01T10:00:00Z' },
+    { id: 'msg2', senderId: 'doc1', receiverId: 'user1', text: 'Of course, John. What can I help you with?', timestamp: '2023-06-01T10:01:00Z' },
+    { id: 'msg3', senderId: 'user1', receiverId: 'doc1', text: 'I\'m feeling a bit dizzy after taking it. Is that a normal side effect?', timestamp: '2023-06-01T10:02:00Z' },
+    { id: 'msg4', senderId: 'doc1', receiverId: 'user1', text: 'It can be for some patients initially. Let\'s monitor it. If it persists for more than a day, please let me know. Make sure to take it with food.', timestamp: '2023-06-01T10:03:00Z' },
+    { id: 'msg5', senderId: 'user1', receiverId: 'doc1', text: 'Okay, will do. Thanks, doctor!', timestamp: '2023-06-01T10:04:00Z' },
   ];
