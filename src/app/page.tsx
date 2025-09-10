@@ -1,7 +1,6 @@
-import Image from 'next/image';
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Logo from '@/components/logo';
 import {
   Accordion,
@@ -201,8 +200,16 @@ export default function Home() {
         </section>
 
       </main>
-      <footer className="flex items-center justify-center py-6 border-t">
-        <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} CareHub. All rights reserved.</p>
+      <footer className="flex flex-col items-center justify-center gap-2 py-6 border-t sm:flex-row sm:justify-between container">
+        <p className="text-xs text-muted-foreground">&copy; {new Date().getFullYear()} CareHub. All rights reserved.</p>
+        <div className="flex gap-4 text-xs">
+            <Link href="/terms" className="text-muted-foreground hover:text-foreground">
+              Terms & Conditions
+            </Link>
+            <Link href="/privacy" className="text-muted-foreground hover:text-foreground">
+              Privacy Policy
+            </Link>
+        </div>
       </footer>
     </div>
   );
