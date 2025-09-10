@@ -1,3 +1,4 @@
+
 import {
   Card,
   CardContent,
@@ -13,15 +14,17 @@ import {
   Stethoscope,
   HeartPulse,
   Plus,
+  Bot,
 } from 'lucide-react';
 import { mockUsers } from '@/lib/data';
 
 const recordTypes = [
-  { type: 'Allergies', icon: Ban },
-  { type: 'Prescriptions', icon: Pill },
-  { type: 'Vaccinations', icon: Syringe },
-  { type: 'Visits', icon: Stethoscope },
-  { type: 'Vitals', icon: HeartPulse },
+  { type: 'Allergies', icon: Ban, link: '/dashboard/user/records' },
+  { type: 'Prescriptions', icon: Pill, link: '/dashboard/user/records' },
+  { type: 'Vaccinations', icon: Syringe, link: '/dashboard/user/records' },
+  { type: 'Visits', icon: Stethoscope, link: '/dashboard/user/records' },
+  { type: 'Vitals', icon: HeartPulse, link: '/dashboard/user/records' },
+  { type: 'AI Chat Bot', icon: Bot, link: '/dashboard/user/chatbot' },
 ];
 
 export default function UserDashboardPage() {
@@ -43,8 +46,9 @@ export default function UserDashboardPage() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {recordTypes.map(({ type, icon: Icon }) => {
-          const count = user.healthRecords.filter(
+        {recordTypes.map(({ type, icon: Icon, link }) => {
+          const isChatBot = type === 'AI Chat Bot';
+          const count = isChatBot ? null : user.healthRecords.filter(
             (r) => r.type.toLowerCase() === type.toLowerCase().slice(0, -1) || r.type.toLowerCase() === type.toLowerCase()
           ).length;
 
@@ -55,12 +59,20 @@ export default function UserDashboardPage() {
                 <Icon className="h-6 w-6 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-4xl font-bold">{count}</div>
-                <p className="text-xs text-muted-foreground">
-                  Total records
-                </p>
+                {isChatBot ? (
+                    <p className="text-xs text-muted-foreground">
+                        Chat with an AI to understand your health.
+                    </p>
+                ) : (
+                    <>
+                        <div className="text-4xl font-bold">{count}</div>
+                        <p className="text-xs text-muted-foreground">
+                        Total records
+                        </p>
+                    </>
+                )}
                 <Button variant="link" className="px-0 pt-4" asChild>
-                    <Link href="/dashboard/user/records">View all</Link>
+                    <Link href={link}>{isChatBot ? 'Start Chat' : 'View all'}</Link>
                 </Button>
               </CardContent>
             </Card>

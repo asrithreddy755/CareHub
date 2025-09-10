@@ -24,12 +24,14 @@ import {
   Share2,
   Download,
   LogOut,
+  Bot,
 } from 'lucide-react';
 
 const menuItems = [
   { href: '/dashboard/user', label: 'Dashboard', icon: PlusCircle },
   { href: '/dashboard/user/records', label: 'View Records', icon: FileText },
   { href: '/dashboard/user/reminders', label: 'Reminders', icon: Bell },
+  { href: '/dashboard/user/chatbot', label: 'AI Chat Bot', icon: Bot },
   { href: '/dashboard/user/export', label: 'Export/Download', icon: Download },
 ];
 
