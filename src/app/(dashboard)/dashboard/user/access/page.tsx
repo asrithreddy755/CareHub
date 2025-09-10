@@ -14,15 +14,29 @@ import { Label } from '@/components/ui/label';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { mockDoctors } from '@/lib/data';
 import type { Doctor } from '@/lib/types';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 
 export default function ManageAccessPage() {
     const [doctorAccess, setDoctorAccess] = useState<Record<string, boolean>>({
         'doc1': true, // Give Dr. Evelyn Reed access by default
     });
+    const [specializationFilter, setSpecializationFilter] = useState('all');
 
     const handleAccessChange = (doctorId: string, checked: boolean) => {
         setDoctorAccess(prev => ({ ...prev, [doctorId]: checked }));
     };
+
+    const specializations = ['all', ...Array.from(new Set(mockDoctors.map(d => d.specialization)))];
+
+    const filteredDoctors = mockDoctors.filter(doctor => 
+        specializationFilter === 'all' || doctor.specialization === specializationFilter
+    );
 
   return (
     <div className="space-y-6">
@@ -34,14 +48,30 @@ export default function ManageAccessPage() {
       </div>
 
       <Card>
-        <CardHeader>
-          <CardTitle>Doctor Permissions</CardTitle>
-          <CardDescription>
-            Use the toggles below to grant or revoke access for each doctor.
-          </CardDescription>
+        <CardHeader className="flex flex-row items-center justify-between">
+            <div>
+                <CardTitle>Doctor Permissions</CardTitle>
+                <CardDescription>
+                    Grant or revoke access for each doctor.
+                </CardDescription>
+            </div>
+            <div className="w-full max-w-sm">
+                 <Select value={specializationFilter} onValueChange={setSpecializationFilter}>
+                    <SelectTrigger>
+                        <SelectValue placeholder="Filter by specialization..." />
+                    </SelectTrigger>
+                    <SelectContent>
+                        {specializations.map(spec => (
+                            <SelectItem key={spec} value={spec}>
+                                {spec === 'all' ? 'All Specializations' : spec}
+                            </SelectItem>
+                        ))}
+                    </SelectContent>
+                </Select>
+            </div>
         </CardHeader>
         <CardContent className="space-y-4">
-          {mockDoctors.map((doctor: Doctor) => (
+          {filteredDoctors.length > 0 ? filteredDoctors.map((doctor: Doctor) => (
             <div
               key={doctor.id}
               className="flex items-center justify-between rounded-lg border p-4"
@@ -67,7 +97,11 @@ export default function ManageAccessPage() {
                 </Label>
               </div>
             </div>
-          ))}
+          )) : (
+            <div className="text-center text-muted-foreground py-12">
+                No doctors found for the selected specialization.
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>
