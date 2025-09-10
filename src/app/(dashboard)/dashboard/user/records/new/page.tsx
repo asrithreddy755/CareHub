@@ -48,6 +48,7 @@ export default function NewRecordPage() {
                 <SelectItem value="vaccination">Vaccination</SelectItem>
                 <SelectItem value="visit">Visit</SelectItem>
                 <SelectItem value="vital">Vital</SelectItem>
+                <SelectItem value="other">Other</SelectItem>
               </SelectContent>
             </Select>
           </div>

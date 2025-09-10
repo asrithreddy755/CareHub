@@ -8,6 +8,7 @@ export const mockHealthRecords: HealthRecord[] = [
   { id: 'rec4', type: 'Vital', description: 'Blood Pressure: 120/80 mmHg', date: '2023-03-10' },
   { id: 'rec5', type: 'Visit', description: 'Annual Check-up', date: '2023-03-10', doctorName: 'Dr. Evelyn Reed' },
   { id: 'rec6', type: 'Allergy', description: 'Peanuts', date: '2005-08-22' },
+  { id: 'rec14', type: 'Other', description: 'Minor surgery on left hand', date: '2019-11-05' },
 ];
 
 export const mockUsers: User[] = [

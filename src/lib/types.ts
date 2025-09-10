@@ -1,4 +1,4 @@
-export type HealthRecordType = 'Allergy' | 'Prescription' | 'Vaccination' | 'Visit' | 'Vital';
+export type HealthRecordType = 'Allergy' | 'Prescription' | 'Vaccination' | 'Visit' | 'Vital' | 'Other';
 
 export type HealthRecord = {
   id: string;
