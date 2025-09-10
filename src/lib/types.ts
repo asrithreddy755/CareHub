@@ -32,3 +32,16 @@ export type Reminder = {
   date: string;
   time: string;
 };
+
+export type Testimonial = {
+    id: string;
+    name: string;
+    role: string;
+    quote: string;
+};
+
+export type FAQ = {
+    id: string;
+    question: string;
+    answer: string;
+};
