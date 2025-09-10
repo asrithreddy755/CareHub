@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import {
@@ -34,7 +33,7 @@ import { Button } from '@/components/ui/button';
 
 const menuItems = [
   { href: '/dashboard/doctor', label: 'Assigned Patients', icon: Users },
-  { href: '/dashboard/chat/user1', label: 'Messages', icon: MessageSquare },
+  { href: '/chat/user1', label: 'Messages', icon: MessageSquare },
   { href: '/dashboard/doctor/profile', label: 'View Profile', icon: UserCircle },
 ];
 

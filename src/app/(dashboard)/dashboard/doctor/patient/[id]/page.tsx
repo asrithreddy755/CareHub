@@ -1,6 +1,5 @@
 
 
-
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Button } from '@/components/ui/button';
@@ -90,13 +89,13 @@ export default function PatientDetailPage({ params }: { params: { id: string } }
              </CardHeader>
              <CardContent className="flex flex-col gap-2">
                 <Button asChild>
-                    <Link href={`/dashboard/chat/${patient.id}`}>
+                    <Link href={`/chat/${patient.id}`}>
                         <MessageSquare className="mr-2 h-4 w-4" />
                         Start Chat
                     </Link>
                 </Button>
                 <Button asChild variant="outline">
-                    <Link href={`/dashboard/video/${patient.id}`}>
+                    <Link href={`/video/${patient.id}`}>
                         <Video className="mr-2 h-4 w-4" />
                         Start Video Call
                     </Link>

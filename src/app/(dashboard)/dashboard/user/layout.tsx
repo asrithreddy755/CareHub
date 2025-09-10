@@ -42,7 +42,7 @@ import {
 const menuItems = [
   { href: '/dashboard/user', label: 'Dashboard', icon: PlusCircle, exact: true },
   { href: '/dashboard/user/records', label: 'View Records', icon: FileText },
-  { href: '/dashboard/chat/doc1', label: 'Messages', icon: MessageSquare },
+  { href: '/chat/doc1', label: 'Messages', icon: MessageSquare },
   { href: '/dashboard/user/reminders', label: 'Reminders', icon: Bell },
   { href: '/dashboard/user/chatbot', label: 'AI Chat Bot', icon: Bot },
   { href: '/dashboard/user/access', label: 'Manage Access', icon: Share2 },

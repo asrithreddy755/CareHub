@@ -107,13 +107,13 @@ export default function DoctorProfilePage({ params }: { params: { id: string } }
               </CardHeader>
               <CardContent className="flex flex-col gap-2">
                 <Button asChild>
-                  <Link href={`/dashboard/chat/${doctor.id}`}>
+                  <Link href={`/chat/${doctor.id}`}>
                     <MessageSquare className="mr-2 h-4 w-4" />
                     Start Chat
                   </Link>
                 </Button>
                 <Button asChild variant="outline">
-                   <Link href={`/dashboard/video/${doctor.id}`}>
+                   <Link href={`/video/${doctor.id}`}>
                     <Video className="mr-2 h-4 w-4" />
                     Start Video Call
                   </Link>
