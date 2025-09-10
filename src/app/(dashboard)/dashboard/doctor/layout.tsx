@@ -19,6 +19,17 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { Users, LogOut, UserCircle } from 'lucide-react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+import { Button } from '@/components/ui/button';
 
 const menuItems = [
   { href: '/dashboard/doctor', label: 'Assigned Patients', icon: Users },
@@ -70,12 +81,28 @@ export default function DoctorDashboardLayout({
               <span className="text-muted-foreground text-xs">Doctor</span>
             </div>
           </div>
-          <SidebarMenuButton asChild tooltip="Logout">
-              <Link href="/">
-                <LogOut />
-                <span>Logout</span>
-              </Link>
-          </SidebarMenuButton>
+           <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <SidebarMenuButton tooltip="Logout" className="w-full justify-start">
+                    <LogOut />
+                    <span>Logout</span>
+                </SidebarMenuButton>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Are you sure you want to log out?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    You will be returned to the homepage and will need to log in again to access your dashboard.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction asChild>
+                    <Link href="/">Confirm</Link>
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
