@@ -72,14 +72,14 @@ export default function Home() {
           <div className="container px-4 md:px-6">
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
                 <div className="space-y-2">
-                  <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none font-headline">
+                  <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none font-headline animate-pop-in [animation-delay:0.2s]">
                     Welcome to CareHub
                   </h1>
-                  <p className="max-w-[600px] text-muted-foreground md:text-xl">
+                  <p className="max-w-[600px] text-muted-foreground md:text-xl animate-pop-in [animation-delay:0.4s]">
                     Securely track your health records, prescriptions, and doctor visits. All in one place.
                   </p>
                 </div>
-                <div className="flex flex-col gap-2 min-[400px]:flex-row">
+                <div className="flex flex-col gap-2 min-[400px]:flex-row animate-pop-in [animation-delay:0.6s]">
                   <Button size="lg" asChild>
                     <Link href="/register/user">Get Started</Link>
                   </Button>
