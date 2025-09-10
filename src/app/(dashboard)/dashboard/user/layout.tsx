@@ -56,15 +56,16 @@ export default function UserDashboardLayout({
           <SidebarMenu>
             {menuItems.map((item) => (
               <SidebarMenuItem key={item.label}>
-                <Link href={item.href} legacyBehavior passHref>
                   <SidebarMenuButton
+                    asChild
                     isActive={pathname === item.href}
                     tooltip={item.label}
                   >
-                    <item.icon />
-                    <span>{item.label}</span>
+                    <Link href={item.href}>
+                      <item.icon />
+                      <span>{item.label}</span>
+                    </Link>
                   </SidebarMenuButton>
-                </Link>
               </SidebarMenuItem>
             ))}
           </SidebarMenu>
@@ -80,12 +81,12 @@ export default function UserDashboardLayout({
               <span className="text-muted-foreground text-xs">user</span>
             </div>
           </div>
-          <Link href="/" legacyBehavior passHref>
-             <SidebarMenuButton tooltip="Logout">
+            <SidebarMenuButton asChild tooltip="Logout">
+              <Link href="/">
                 <LogOut />
                 <span>Logout</span>
+              </Link>
             </SidebarMenuButton>
-          </Link>
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
