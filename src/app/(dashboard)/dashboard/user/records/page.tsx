@@ -29,7 +29,7 @@ const getBadgeVariant = (type: HealthRecordType) => {
   }
 };
 
-const editableRecordTypes: HealthRecordType[] = ['Allergy', 'Prescription', 'Vaccination'];
+const editableRecordTypes: HealthRecordType[] = ['Allergy', 'Prescription', 'Vaccination', 'Vital'];
 
 export default function ViewRecordsPage() {
   const user = mockUsers[0];

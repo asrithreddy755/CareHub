@@ -56,7 +56,7 @@ export default function EditRecordPage({ params }: { params: { id: string } }) {
                 <SelectItem value="prescription">Prescription</SelectItem>
                 <SelectItem value="vaccination">Vaccination</SelectItem>
                 <SelectItem value="visit" disabled>Visit</SelectItem>
-                <SelectItem value="vital" disabled>Vital</SelectItem>
+                <SelectItem value="vital">Vital</SelectItem>
               </SelectContent>
             </Select>
           </div>
