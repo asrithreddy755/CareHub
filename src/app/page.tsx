@@ -22,6 +22,7 @@ import { mockFaqs, mockTestimonials } from '@/lib/data';
 import { ShieldCheck, CalendarHeart, Activity, UploadCloud } from 'lucide-react';
 import Autoplay from "embla-carousel-autoplay"
 import { cn } from '@/lib/utils';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 
 const features = [
@@ -53,7 +54,8 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-background">
       <header className="px-4 lg:px-6 h-16 flex items-center bg-background/80 backdrop-blur-sm border-b sticky top-0 z-50">
         <Logo />
-        <nav className="ml-auto flex gap-4 sm:gap-6">
+        <nav className="ml-auto flex gap-4 sm:gap-6 items-center">
+          <ThemeToggle />
           <Button variant="ghost" asChild>
             <Link href="/login">Login</Link>
           </Button>
