@@ -21,6 +21,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { mockFaqs, mockTestimonials } from '@/lib/data';
 import { ShieldCheck, CalendarHeart, Activity, UploadCloud } from 'lucide-react';
 import Autoplay from "embla-carousel-autoplay"
+import { cn } from '@/lib/utils';
 
 
 const features = [
@@ -140,7 +141,10 @@ export default function Home() {
                 {mockTestimonials.map((testimonial) => (
                   <CarouselItem key={testimonial.id} className="md:basis-1/2 lg:basis-1/3">
                     <div className="p-1 h-full">
-                        <div className="p-6 rounded-lg border bg-card text-card-foreground shadow-sm h-full flex flex-col justify-between">
+                        <div className={cn(
+                            "p-6 rounded-lg border bg-card text-card-foreground shadow-sm h-full flex flex-col justify-between transition-all",
+                            testimonial.role === 'Cardiologist' && "border-primary shadow-lg shadow-primary/20"
+                        )}>
                             <p className="text-muted-foreground italic">&quot;{testimonial.quote}&quot;</p>
                             <div className="flex items-center gap-4 pt-4 mt-4 border-t">
                                 <Avatar>
