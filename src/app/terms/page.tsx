@@ -3,13 +3,15 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Logo from '@/components/logo';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 export default function TermsAndConditionsPage() {
   return (
     <div className="flex flex-col min-h-screen bg-muted/40">
        <header className="px-4 lg:px-6 h-16 flex items-center bg-background/80 backdrop-blur-sm border-b sticky top-0 z-50">
         <Logo />
-        <nav className="ml-auto">
+        <nav className="ml-auto flex items-center gap-4">
+          <ThemeToggle />
           <Button variant="outline" asChild>
             <Link href="/">Back to Home</Link>
           </Button>

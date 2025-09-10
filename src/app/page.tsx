@@ -54,12 +54,26 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-background">
       <header className="px-4 lg:px-6 h-16 flex items-center bg-background/80 backdrop-blur-sm border-b sticky top-0 z-50">
         <Logo />
-        <nav className="ml-auto flex gap-4 sm:gap-6 items-center">
+        <nav className="ml-auto hidden lg:flex gap-4 sm:gap-6 items-center">
+            <Link href="#testimonials" className="text-sm font-medium hover:underline underline-offset-4">
+                Reviews
+            </Link>
+            <Link href="#faq" className="text-sm font-medium hover:underline underline-offset-4">
+                FAQs
+            </Link>
+             <Link href="/terms" className="text-sm font-medium hover:underline underline-offset-4">
+                Terms & Conditions
+            </Link>
+             <Link href="/privacy" className="text-sm font-medium hover:underline underline-offset-4">
+                Privacy
+            </Link>
+        </nav>
+        <div className="ml-auto flex gap-4 sm:gap-6 items-center">
           <ThemeToggle />
           <Button variant="ghost" asChild>
             <Link href="/login">Login</Link>
           </Button>
-          <div className="flex gap-2">
+          <div className="hidden sm:flex gap-2">
             <Button asChild>
               <Link href="/register/user">Register as User</Link>
             </Button>
@@ -67,7 +81,7 @@ export default function Home() {
               <Link href="/register/doctor">Register as Doctor</Link>
             </Button>
           </div>
-        </nav>
+        </div>
       </header>
       <main className="flex-1">
         <section className="w-full py-12 md:py-24 lg:py-32 xl:py-48">
