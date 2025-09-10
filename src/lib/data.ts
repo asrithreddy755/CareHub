@@ -1,8 +1,9 @@
+
 import type { User, Doctor, Reminder, HealthRecord, Testimonial, FAQ } from './types';
 
 export const mockHealthRecords: HealthRecord[] = [
   { id: 'rec1', type: 'Allergy', description: 'Pollen', date: '2010-05-15' },
-  { id: 'rec2', type: 'Prescription', description: 'Amoxicillin 500mg', date: '2023-01-20', doctorName: 'Dr. Evelyn Reed' },
+  { id: 'rec2', type: 'Prescription', description: 'Amoxicillin 500mg', date: '2023-01-20' },
   { id: 'rec3', type: 'Vaccination', description: 'COVID-19 (Pfizer) - Booster', date: '2022-12-01' },
   { id: 'rec4', type: 'Vital', description: 'Blood Pressure: 120/80 mmHg', date: '2023-03-10' },
   { id: 'rec5', type: 'Visit', description: 'Annual Check-up', date: '2023-03-10', doctorName: 'Dr. Evelyn Reed' },
@@ -27,7 +28,7 @@ export const mockUsers: User[] = [
     gender: 'Female',
     emergencyContact: 'John Smith - 555-0102',
     healthRecords: [
-      { id: 'rec7', type: 'Prescription', description: 'Ibuprofen 200mg', date: '2023-02-11', doctorName: 'Dr. Ben Carter' },
+      { id: 'rec7', type: 'Prescription', description: 'Ibuprofen 200mg', date: '2023-02-11' },
       { id: 'rec8', type: 'Vaccination', description: 'Flu Shot', date: '2022-10-15' },
     ],
   },
@@ -40,7 +41,7 @@ export const mockUsers: User[] = [
     emergencyContact: 'Sarah Johnson - 555-0103',
     healthRecords: [
         { id: 'rec9', type: 'Visit', description: 'Consultation for knee pain', date: '2023-05-20', doctorName: 'Dr. Alex Chen' },
-        { id: 'rec10', type: 'Prescription', description: 'Naproxen 500mg', date: '2023-05-20', doctorName: 'Dr. Alex Chen' },
+        { id: 'rec10', type: 'Prescription', description: 'Naproxen 500mg', date: '2023-05-20' },
     ],
   },
   {
@@ -62,8 +63,8 @@ export const mockUsers: User[] = [
     gender: 'Male',
     emergencyContact: 'Maria Martinez - 555-0105',
     healthRecords: [
-        { id: 'rec12', type: 'Vital', description: 'Cholesterol check: Total 190 mg/dL', date: '2023-04-01', doctorName: 'Dr. Evelyn Reed' },
-        { id: 'rec13', type: 'Prescription', description: 'Atorvastatin 20mg', date: '2023-04-01', doctorName: 'Dr. Evelyn Reed' },
+        { id: 'rec12', type: 'Vital', description: 'Cholesterol check: Total 190 mg/dL', date: '2023-04-01' },
+        { id: 'rec13', type: 'Prescription', description: 'Atorvastatin 20mg', date: '2023-04-01' },
     ],
   },
 ];
