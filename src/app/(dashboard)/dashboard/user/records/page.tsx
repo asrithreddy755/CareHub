@@ -16,7 +16,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Plus } from 'lucide-react';
+import { Plus, Pencil, Trash2 } from 'lucide-react';
 import { mockUsers } from '@/lib/data';
 import type { HealthRecordType } from '@/lib/types';
 
@@ -64,6 +64,7 @@ export default function ViewRecordsPage() {
                 <TableHead>Description</TableHead>
                 <TableHead>Date</TableHead>
                 <TableHead>Doctor</TableHead>
+                <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -75,6 +76,20 @@ export default function ViewRecordsPage() {
                   <TableCell className="font-medium">{record.description}</TableCell>
                   <TableCell>{new Date(record.date).toLocaleDateString()}</TableCell>
                   <TableCell>{record.doctorName || 'N/A'}</TableCell>
+                  <TableCell className="text-right">
+                    <div className="flex gap-2 justify-end">
+                      <Button variant="ghost" size="icon" asChild>
+                        <Link href={`/dashboard/user/records/edit/${record.id}`}>
+                           <Pencil className="h-4 w-4" />
+                           <span className="sr-only">Edit</span>
+                        </Link>
+                      </Button>
+                      <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
+                        <Trash2 className="h-4 w-4" />
+                        <span className="sr-only">Delete</span>
+                      </Button>
+                    </div>
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>
