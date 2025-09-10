@@ -1,4 +1,5 @@
 
+
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Button } from '@/components/ui/button';
@@ -58,7 +59,7 @@ export default function PatientDetailPage({ params }: { params: { id: string } }
           <Card>
             <CardHeader className="items-center">
               <Avatar className="h-24 w-24 mb-4">
-                <AvatarImage src={`https://picsum.photos/seed/${patient.id}/200/200`} />
+                
                 <AvatarFallback className="text-3xl">
                   {patient.name.split(' ').map(c => c[0]).join('')}
                 </AvatarFallback>

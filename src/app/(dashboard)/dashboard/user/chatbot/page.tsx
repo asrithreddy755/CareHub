@@ -70,7 +70,7 @@ export default function ChatbotPage() {
             {messages.map((message, index) => (
                  <div key={index} className={`flex items-start gap-4 ${message.sender === 'user' ? 'flex-row-reverse' : ''}`}>
                     <Avatar className="w-10 h-10 border">
-                        <AvatarImage src={message.sender === 'user' ? 'https://picsum.photos/seed/user1/100/100' : ''} alt={message.sender} />
+                        <AvatarImage src={message.sender === 'user' ? '' : ''} alt={message.sender} />
                         <AvatarFallback>{message.sender === 'user' ? 'JD' : <Bot />}</AvatarFallback>
                     </Avatar>
                     <div className={`${message.sender === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'} rounded-lg p-3 max-w-lg`}>

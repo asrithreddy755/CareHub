@@ -1,4 +1,5 @@
 
+
 'use client'
 
 import Link from 'next/link';
@@ -177,7 +178,7 @@ export default function Home() {
                             <p className="text-muted-foreground italic">&quot;{testimonial.quote}&quot;</p>
                             <div className="flex items-center gap-4 pt-4 mt-4 border-t">
                                 <Avatar>
-                                    <AvatarImage src={`https://picsum.photos/seed/${testimonial.id}/40/40`} />
+                                    
                                     <AvatarFallback>{testimonial.name.split(' ').map(c => c[0]).join('')}</AvatarFallback>
                                 </Avatar>
                                 <div>

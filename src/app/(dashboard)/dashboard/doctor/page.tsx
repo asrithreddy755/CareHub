@@ -1,3 +1,4 @@
+
 import {
   Card,
   CardContent,
@@ -53,7 +54,7 @@ export default function DoctorDashboardPage() {
                   <TableCell>
                     <div className="flex items-center gap-3">
                       <Avatar>
-                        <AvatarImage src={`https://picsum.photos/seed/${user.id}/40/40`} />
+                        
                         <AvatarFallback>
                           {user.name.split(' ').map(c => c[0]).join('')}
                         </AvatarFallback>

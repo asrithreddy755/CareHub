@@ -84,7 +84,7 @@ export default function UserDashboardLayout({
         <SidebarFooter>
           <div className="flex items-center gap-2">
             <Avatar className="h-8 w-8">
-              <AvatarImage src="https://picsum.photos/seed/user1/100/100" />
+              
               <AvatarFallback>JD</AvatarFallback>
             </Avatar>
             <div className="flex flex-col text-sm">
