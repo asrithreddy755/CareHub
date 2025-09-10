@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState } from 'react';
@@ -92,7 +93,7 @@ export default function ManageAccessPage() {
             >
               <div className="flex items-center gap-4">
                 <Avatar className="h-12 w-12">
-                   <AvatarImage src={`https://picsum.photos/seed/${doctor.id}/100/100`} />
+                   
                   <AvatarFallback>{doctor.name.split(' ').map(c => c[0]).join('')}</AvatarFallback>
                 </Avatar>
                 <div>

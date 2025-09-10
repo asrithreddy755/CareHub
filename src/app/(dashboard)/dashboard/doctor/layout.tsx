@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import {
@@ -60,7 +61,7 @@ export default function DoctorDashboardLayout({
         <SidebarFooter>
           <div className="flex items-center gap-2">
             <Avatar className="h-8 w-8">
-              <AvatarImage src="https://picsum.photos/seed/doc1/100/100" />
+              
               <AvatarFallback>ER</AvatarFallback>
             </Avatar>
             <div className="flex flex-col text-sm">

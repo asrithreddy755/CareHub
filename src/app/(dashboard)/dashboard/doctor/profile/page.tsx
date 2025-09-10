@@ -35,7 +35,7 @@ export default function DoctorProfilePage() {
           <Card>
             <CardHeader className="items-center">
               <Avatar className="h-24 w-24 mb-4">
-                <AvatarImage src={`https://picsum.photos/seed/${doctor.id}/200/200`} />
+                
                 <AvatarFallback className="text-3xl">
                   {doctor.name.split(' ').map(c => c[0]).join('')}
                 </AvatarFallback>
